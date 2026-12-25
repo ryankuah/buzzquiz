@@ -28,7 +28,7 @@ Saved and shared quizzes open without generating anything again. There is no dai
 
 Next.js · React · TypeScript · Convex database and file storage · OpenRouter · Vercel
 
-The mobile templates are adapted from [VisionVerse](https://github.com/ryankuah/vision-verse). Buzzquiz is an independent fan project and is not affiliated with BuzzFeed, Disney, or the Harry Potter franchise.
+Buzzquiz is an independent fan project and is not affiliated with BuzzFeed, Disney, or the Harry Potter franchise.
 
 ## Development
 
