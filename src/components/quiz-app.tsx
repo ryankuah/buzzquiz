@@ -1,5 +1,6 @@
 "use client";
 
+import type { categoryBank, CategorySubject } from "@/lib/category-bank";
 import { quizCopy } from "@/lib/quiz-copy";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -8,6 +9,7 @@ import {
   Asterisk,
   LoaderCircle,
   Share2,
+  Shuffle,
 } from "lucide-react";
 import {
   DEFAULT_QUIZ_SETTINGS,
@@ -31,6 +33,16 @@ import {
   rankSuggestions,
   type Suggestions,
 } from "@/lib/suggestions";
+
+export type FeaturedSummary = {
+  id: string;
+  shortTitle: string;
+  tagline: string;
+  previewSheet: string;
+  previewRow: number;
+  background: string;
+  foreground: string;
+};
 
 type Blank = "subject" | "basis";
 
@@ -108,10 +120,48 @@ function PromptField({
   );
 }
 
-export default function QuizApp() {
+function CategoryCards({ subject }: { subject?: CategorySubject }) {
+  return (
+    <div className="category-deck" aria-hidden="true">
+      {subject ? (
+        subject.captions.map((caption, column) => (
+          <div key={caption} className="category-card">
+            <Asterisk className="card-mark" />
+            <div
+              className="category-portrait"
+              style={{
+                backgroundImage: `url(/art/category-portraits/v1/${subject.sheet}.webp)`,
+                backgroundPosition: `${(column * 100) / 3}% ${(subject.row * 100) / 3}%`,
+              }}
+            />
+            <span>{caption}</span>
+          </div>
+        ))
+      ) : (
+        <>
+          <div className="category-card card-back">
+            <Asterisk />
+          </div>
+          <div className="category-card card-back">
+            <Asterisk />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function QuizApp({
+  bank,
+  featured = [],
+}: {
+  bank: typeof categoryBank;
+  featured?: FeaturedSummary[];
+}) {
   const [subject, setSubject] = useState(DEFAULT_QUIZ_SETTINGS.subject);
   const [basis, setBasis] = useState(DEFAULT_QUIZ_SETTINGS.basis);
   const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [friendResult, setFriendResult] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<GenerationSteps | null>(null);
   const [error, setError] = useState("");
@@ -180,6 +230,22 @@ export default function QuizApp() {
     }
   }
 
+  const [shuffleMessage, setShuffleMessage] = useState("");
+  function shuffleCategories() {
+    const subjects = bank.subjects.filter((entry) => entry.prompt !== subject);
+    const bases = bank.bases.filter((entry) => entry !== basis);
+    const nextSubject =
+      subjects[Math.floor(Math.random() * subjects.length)].prompt;
+    const nextBasis = bases[Math.floor(Math.random() * bases.length)];
+    setSubject(nextSubject);
+    setBasis(nextBasis);
+    setError("");
+    setShuffleMessage(`Find out ${nextSubject} based on ${nextBasis}.`);
+  }
+  const illustratedSubject = bank.subjects.find(
+    (entry) => entry.prompt === subject,
+  );
+
   const colours = quiz ? quizColours(quiz) : undefined;
   const pageBackground = colours?.background ?? "#f8f7f2";
   const pageColorScheme = colours?.dark ? "dark" : "light";
@@ -205,7 +271,9 @@ export default function QuizApp() {
     let active = true;
     async function openSharedQuiz() {
       try {
-        const id = new URLSearchParams(window.location.search).get("quiz");
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("quiz");
+        const got = params.get("got");
         let shared: Quiz | null;
         if (id) {
           setBusy(true);
@@ -217,6 +285,11 @@ export default function QuizApp() {
         } else shared = await readShareUrl(window.location.hash);
         if (active && shared) {
           await loadQuizTypeface(shared);
+          setFriendResult(
+            got
+              ? (shared.results.find((item) => item.id === got)?.title ?? null)
+              : null,
+          );
           setQuiz(shared);
           setError("");
         }
@@ -240,12 +313,80 @@ export default function QuizApp() {
 
   function goHome() {
     setQuiz(null);
+    setFriendResult(null);
     setError("");
     setShareMessage("");
     setShareFallback("");
     if (window.location.hash || window.location.search)
       window.history.replaceState(null, "", window.location.pathname);
     window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  async function preloadQuizAssets(loaded: Quiz) {
+    const artworkUrls = [
+      ...new Set(
+        [
+          loaded.questionArtwork?.url,
+          loaded.resultArtwork?.url,
+          loaded.artwork?.url,
+        ].filter((url): url is string => Boolean(url)),
+      ),
+    ];
+    await Promise.all(
+      artworkUrls.map(
+        (url) =>
+          new Promise<void>((resolve, reject) => {
+            const image = new window.Image();
+            const timeout = setTimeout(
+              () =>
+                reject(
+                  new Error(
+                    "The quiz artwork couldn't be loaded. Please try again.",
+                  ),
+                ),
+              20000,
+            );
+            image.onload = () => {
+              clearTimeout(timeout);
+              resolve();
+            };
+            image.onerror = () => {
+              clearTimeout(timeout);
+              reject(
+                new Error(
+                  "The quiz artwork couldn't be loaded. Please try again.",
+                ),
+              );
+            };
+            image.src = url;
+          }),
+      ),
+    );
+    await loadQuizTypeface(loaded);
+  }
+
+  async function openFeaturedQuiz(id: string) {
+    if (generating.current || busy) return;
+    generating.current = true;
+    setBusy(true);
+    setProgress(null);
+    setError("");
+    try {
+      const response = await fetch(`/api/quizzes/${encodeURIComponent(id)}`);
+      if (!response.ok) throw new Error("That quiz couldn't be opened.");
+      const loaded = parseQuiz((await response.json()).quiz);
+      await preloadQuizAssets(loaded);
+      setFriendResult(null);
+      setQuiz(loaded);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "That quiz couldn't be opened.",
+      );
+    } finally {
+      generating.current = false;
+      setBusy(false);
+    }
   }
 
   // Result links still open the quiz unanswered; `got` only picks the
@@ -354,46 +495,8 @@ export default function QuizApp() {
           ]),
         ) as GenerationSteps;
       });
-      const artworkUrls = [
-        ...new Set(
-          [
-            generated.questionArtwork?.url,
-            generated.resultArtwork?.url,
-            generated.artwork?.url,
-          ].filter((url): url is string => Boolean(url)),
-        ),
-      ];
-      await Promise.all(
-        artworkUrls.map(
-          (url) =>
-            new Promise<void>((resolve, reject) => {
-              const image = new window.Image();
-              const timeout = setTimeout(
-                () =>
-                  reject(
-                    new Error(
-                      "The quiz artwork couldn't be loaded. Please try again.",
-                    ),
-                  ),
-                20000,
-              );
-              image.onload = () => {
-                clearTimeout(timeout);
-                resolve();
-              };
-              image.onerror = () => {
-                clearTimeout(timeout);
-                reject(
-                  new Error(
-                    "The quiz artwork couldn't be loaded. Please try again.",
-                  ),
-                );
-              };
-              image.src = url;
-            }),
-        ),
-      );
-      await loadQuizTypeface(generated);
+      await preloadQuizAssets(generated);
+      setFriendResult(null);
       setQuiz(generated);
       window.scrollTo({ top: 0, behavior: "instant" });
     } catch (err) {
@@ -468,109 +571,179 @@ export default function QuizApp() {
         <QuizPlayer
           key={quiz.id}
           quiz={quiz}
+          friendResult={friendResult}
           onExit={goHome}
           onShareResult={(resultId) => void shareQuiz(resultId)}
+          resultCardUrl={(resultId) =>
+            `/api/quizzes/${quiz.id}/card?result=${encodeURIComponent(resultId)}&download=1`
+          }
         />
       ) : (
-        <main className="home-page page-enter">
-          <form
-            className={`quiz-prompt${progress ? " is-generating" : ""}`}
-            onSubmit={generate}
-          >
-            <fieldset disabled={busy} aria-busy={busy}>
-              <legend className="sr-only">Your quiz</legend>
-              <h1 className="sentence-builder">
-                <span className="sentence-line">Find out</span>
-                <span className="sentence-line">
-                  <PromptField
-                    id="subject"
-                    label="What do you want to find out?"
-                    value={subject}
-                    maxLength={80}
-                    completeTo={ghostFor("subject")}
-                    onChange={setSubject}
-                    onFocus={() => {
-                      setActiveBlank("subject");
-                      setFocusedBlank("subject");
-                    }}
-                    onBlur={() => setFocusedBlank(null)}
-                  />
-                </span>
-                <span className="sentence-line sentence-middle">based on</span>
-                <span className="sentence-line sentence-last">
-                  <PromptField
-                    id="basis"
-                    label="Based on what?"
-                    value={basis}
-                    maxLength={80}
-                    completeTo={ghostFor("basis")}
-                    onChange={setBasis}
-                    onFocus={() => {
-                      setActiveBlank("basis");
-                      setFocusedBlank("basis");
-                    }}
-                    onBlur={() => setFocusedBlank(null)}
-                  />
-                  <span className="question-mark">.</span>
-                </span>
-              </h1>
-              {/* Existing topics, offered as an aside rather than a menu:
-                  they already have artwork, so they're ready at once. */}
-              <p className="suggestion-shelf" aria-live="polite">
-                {shelf.length > 0 && (
-                  <>
-                    <span className="shelf-label" key={activeBlank}>
-                      {activeBlank === "subject"
-                        ? "Already on buzzquiz"
-                        : "Others have tried"}
-                    </span>
-                    {shelf.map((name, index) => (
-                      <button
-                        key={`${activeBlank}-${name}`}
-                        type="button"
-                        className="suggestion"
-                        style={{ "--i": index } as React.CSSProperties}
-                        // Keep the blank focused, so its ghost and place stay.
-                        onMouseDown={(event) => event.preventDefault()}
-                        onClick={() => pickSuggestion(name)}
-                      >
-                        {name}
-                      </button>
-                    ))}
-                  </>
-                )}
-              </p>
-            </fieldset>
-            {progress ? (
-              <GenerationProgress steps={progress} />
-            ) : (
-              <button
-                className="generate-button"
-                type="submit"
-                disabled={busy}
-                aria-busy={busy}
-              >
-                <span>Find out</span>
-                {busy ? (
-                  <LoaderCircle size={20} className="spin" aria-hidden="true" />
-                ) : (
-                  <ArrowRight size={20} />
-                )}
-              </button>
-            )}
-            {busy && !progress && (
-              <span className="sr-only" role="status">
-                Opening quiz…
-              </span>
-            )}
-            <div className="home-message" aria-live="polite">
-              {error && (
-                <p role="alert" className="error-message">
-                  {error}
+        <main className="home-main page-enter">
+          <div className="home-page">
+            <form
+              className={`quiz-prompt${progress ? " is-generating" : ""}`}
+              onSubmit={generate}
+            >
+              <fieldset disabled={busy} aria-busy={busy}>
+                <legend className="sr-only">Your quiz</legend>
+                <h1 className="sentence-builder">
+                  <span className="sentence-line">Find out</span>
+                  <span className="sentence-line">
+                    <PromptField
+                      id="subject"
+                      label="What do you want to find out?"
+                      value={subject}
+                      maxLength={80}
+                      completeTo={ghostFor("subject")}
+                      onChange={setSubject}
+                      onFocus={() => {
+                        setActiveBlank("subject");
+                        setFocusedBlank("subject");
+                      }}
+                      onBlur={() => setFocusedBlank(null)}
+                    />
+                  </span>
+                  <span className="sentence-line sentence-middle">
+                    based on
+                  </span>
+                  <span className="sentence-line sentence-last">
+                    <PromptField
+                      id="basis"
+                      label="Based on what?"
+                      value={basis}
+                      maxLength={80}
+                      completeTo={ghostFor("basis")}
+                      onChange={setBasis}
+                      onFocus={() => {
+                        setActiveBlank("basis");
+                        setFocusedBlank("basis");
+                      }}
+                      onBlur={() => setFocusedBlank(null)}
+                    />
+                    <span className="question-mark">.</span>
+                  </span>
+                </h1>
+                {/* Existing topics, offered as an aside rather than a menu:
+                    they already have artwork, so they're ready at once. */}
+                <p className="suggestion-shelf" aria-live="polite">
+                  {shelf.length > 0 && (
+                    <>
+                      <span className="shelf-label" key={activeBlank}>
+                        {activeBlank === "subject"
+                          ? "Already on buzzquiz"
+                          : "Others have tried"}
+                      </span>
+                      {shelf.map((name, index) => (
+                        <button
+                          key={`${activeBlank}-${name}`}
+                          type="button"
+                          className="suggestion"
+                          style={{ "--i": index } as React.CSSProperties}
+                          // Keep the blank focused, so its ghost and place stay.
+                          onMouseDown={(event) => event.preventDefault()}
+                          onClick={() => pickSuggestion(name)}
+                        >
+                          {name}
+                        </button>
+                      ))}
+                    </>
+                  )}
                 </p>
+              </fieldset>
+              {progress ? (
+                <GenerationProgress steps={progress} />
+              ) : (
+                <div className="prompt-actions">
+                  <button
+                    className="generate-button"
+                    type="submit"
+                    disabled={busy}
+                    aria-busy={busy}
+                  >
+                    <span>Find out</span>
+                    {busy ? (
+                      <LoaderCircle
+                        size={20}
+                        className="spin"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <ArrowRight size={20} />
+                    )}
+                  </button>
+                  <button
+                    className="shuffle-button"
+                    type="button"
+                    onClick={shuffleCategories}
+                    disabled={busy}
+                  >
+                    <Shuffle size={17} aria-hidden="true" /> Shuffle categories
+                  </button>
+                </div>
               )}
-            </div>
-          </form>
+              <span className="sr-only" role="status">
+                {shuffleMessage}
+              </span>
+              {busy && !progress && (
+                <span className="sr-only" role="status">
+                  Opening quiz…
+                </span>
+              )}
+              <div className="home-message" aria-live="polite">
+                {error && (
+                  <p role="alert" className="error-message">
+                    {error}
+                  </p>
+                )}
+              </div>
+            </form>
+            <CategoryCards subject={illustratedSubject} />
+          </div>
+          {!progress && featured.length > 0 && (
+            <section
+              className="featured-section"
+              aria-labelledby="featured-heading"
+            >
+              <div className="featured-header">
+                <h2 id="featured-heading">Hand-picked quizzes</h2>
+              </div>
+              <div className="featured-grid">
+                {featured.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="featured-card"
+                    disabled={busy}
+                    style={
+                      {
+                        "--card-bg": item.background,
+                        "--card-fg": item.foreground,
+                      } as React.CSSProperties
+                    }
+                    onClick={() => void openFeaturedQuiz(item.id)}
+                  >
+                    <span className="featured-thumbs" aria-hidden="true">
+                      {[0, 1].map((col) => (
+                        <span
+                          key={col}
+                          className="featured-thumb"
+                          style={{
+                            backgroundImage: `url(/art/category-portraits/v1/${item.previewSheet}.webp)`,
+                            backgroundPosition: `${(col * 100) / 3}% ${(item.previewRow * 100) / 3}%`,
+                          }}
+                        />
+                      ))}
+                    </span>
+                    <span className="featured-copy">
+                      <strong>{item.shortTitle}</strong>
+                      <span>{item.tagline}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
         </main>
       )}
     </div>

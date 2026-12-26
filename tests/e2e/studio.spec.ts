@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { categoryBank } from "../../src/lib/category-bank";
 import { exampleQuiz } from "../../src/lib/examples";
 import { createShareUrl } from "../../src/lib/library";
 import { variedQuiz } from "../varied-quiz";
@@ -26,12 +27,14 @@ async function mockGeneration(page: Page) {
   });
 }
 
-test("home contains only the two blanks and one action, including at 320px", async ({
+test("home has two editable blanks and both actions fit at 320px", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(page.getByRole("textbox")).toHaveCount(2);
-  await expect(page.getByRole("button")).toHaveCount(1);
+  await expect(
+    page.getByRole("button", { name: "Shuffle categories" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Find out", exact: true }),
   ).toBeVisible();
@@ -57,6 +60,43 @@ test("home contains only the two blanks and one action, including at 320px", asy
   }
 });
 
+test("shuffle fills both blanks locally and submits the visible pair on demand", async ({
+  page,
+}) => {
+  await mockGeneration(page);
+  const requests: unknown[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/api/generate"))
+      requests.push(request.postDataJSON());
+  });
+  await page.goto("/");
+  const subject = page.locator("#subject");
+  const basis = page.locator("#basis");
+  for (let turn = 0; turn < 3; turn++) {
+    const before = [await subject.inputValue(), await basis.inputValue()];
+    await page.getByRole("button", { name: "Shuffle categories" }).click();
+    await expect(subject).not.toHaveValue(before[0]);
+    await expect(basis).not.toHaveValue(before[1]);
+    expect(categoryBank.subjects.map((entry) => entry.prompt)).toContain(
+      await subject.inputValue(),
+    );
+    expect(categoryBank.bases).toContain(await basis.inputValue());
+  }
+  expect(requests).toHaveLength(0);
+  const pair = {
+    subject: await subject.inputValue(),
+    basis: await basis.inputValue(),
+  };
+  await page.getByRole("button", { name: "Find out", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: "First things first. Pick your muffin.",
+    }),
+  ).toBeVisible();
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toMatchObject(pair);
+});
+
 test("existing topics are suggested as the blanks are filled", async ({
   page,
 }, testInfo) => {
@@ -65,10 +105,10 @@ test("existing topics are suggested as the blanks are filled", async ({
       json: {
         subjects: [
           { name: "Harry Potter house", count: 3 },
-          { name: "Disney princess", count: 2 },
+          { name: "pasta shape", count: 2 },
         ],
         bases: [
-          { name: "your snack choices", count: 2 },
+          { name: "how you tackle a problem", count: 2 },
           { name: "tea", count: 1 },
         ],
         pairs: [
@@ -86,26 +126,26 @@ test("existing topics are suggested as the blanks are filled", async ({
   await subject.fill("");
   await subject.focus();
   const shelf = page.locator(".suggestion-shelf");
-  // The prefilled basis was drawn with Disney princess, so it leads.
-  await expect(basis).toHaveValue("your snack choices");
+  // The prefilled basis was drawn with pasta shape, so it leads.
+  await expect(basis).toHaveValue("how you tackle a problem");
   await expect(shelf.getByRole("button")).toHaveText([
-    "Disney princess",
+    "pasta shape",
     "Harry Potter house",
   ]);
 
-  await subject.pressSequentially("dis");
-  await expect(shelf.getByRole("button")).toHaveText(["Disney princess"]);
-  await shelf.getByRole("button", { name: "Disney princess" }).click();
-  await expect(subject).toHaveValue("Disney princess");
+  await subject.pressSequentially("pas");
+  await expect(shelf.getByRole("button")).toHaveText(["pasta shape"]);
+  await shelf.getByRole("button", { name: "pasta shape" }).click();
+  await expect(subject).toHaveValue("pasta shape");
   await expect(basis).toBeFocused();
 
   // The basis paired with the chosen subject in a saved quiz comes first.
   await basis.fill("");
   await expect(shelf.getByRole("button")).toHaveText([
-    "your snack choices",
+    "how you tackle a problem",
     "tea",
   ]);
-  await basis.pressSequentially("t");
+  await basis.pressSequentially("te");
   await expect(shelf.getByRole("button")).toHaveText(["tea"]);
   await shelf.getByRole("button", { name: "tea" }).click();
   await expect(basis).toHaveValue("tea");
@@ -1115,4 +1155,54 @@ test("saved quizzes with empty artwork slots show illustrations throughout playb
   }
   await checkImages(".result-tile img");
   await expect(page.locator(".legacy-emoji")).toHaveCount(0);
+});
+
+test("featured quizzes open instantly from the home page, show friend hooks on shared links, and offer card downloads", async ({
+  page,
+}) => {
+  await mockPersonalityReading(page);
+  let generateCalls = 0;
+  page.on("request", (request) => {
+    if (request.url().endsWith("/api/generate")) generateCalls++;
+  });
+  await page.goto("/");
+  await expect(page.locator(".featured-card")).toHaveCount(6);
+  await page
+    .locator(".featured-card")
+    .filter({ hasText: "Urban bird" })
+    .click();
+  await expect(
+    page.getByText("QUESTION 1 OF 5", { exact: true }),
+  ).toBeVisible();
+  expect(generateCalls).toBe(0);
+  await expect
+    .poll(() =>
+      page
+        .locator(".answer-art img")
+        .evaluateAll((nodes) =>
+          nodes.every(
+            (n) =>
+              n instanceof HTMLImageElement && n.complete && n.naturalWidth > 0,
+          ),
+        ),
+    )
+    .toBe(true);
+  for (let index = 0; index < 5; index++) {
+    await expect(
+      page.getByText(`QUESTION ${index + 1} OF 5`, { exact: true }),
+    ).toBeVisible();
+    await page.locator(".answer-option").first().click();
+  }
+  const saveCard = page.getByRole("link", { name: "Save card" });
+  await expect(saveCard).toBeVisible();
+  await expect(saveCard).toHaveAttribute(
+    "href",
+    /\/api\/quizzes\/11111111-4000-4000-8000-000000000002\/card\?result=[a-z]+&download=1/,
+  );
+
+  // Opening a shared result link tells the recipient what their friend got.
+  await page.goto("/?quiz=11111111-4000-4000-8000-000000000002&got=warm");
+  await expect(
+    page.getByText("Your friend got Pigeon — see what you get."),
+  ).toBeVisible();
 });

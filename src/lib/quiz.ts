@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { readingDraftSchema } from "./personality";
 
-// "Find out [which Disney princess you are] based on [your snack choices]."
+// "Find out [which pasta shape matches your personality] based on [how you tackle a problem]."
 // Both blanks are free phrases. Older saved quizzes stored short categories
-// ("Disney princess", "muffins") and still parse.
+// ("pasta shape", "muffins") and still parse.
 export const generationInputSchema = z.object({
   subject: z.string().trim().min(2, "Add what you want to find out.").max(100),
   basis: z.string().trim().min(2, "Add what it's based on.").max(150),
@@ -15,8 +15,8 @@ export const generationInputSchema = z.object({
 export type GenerationInput = z.infer<typeof generationInputSchema>;
 
 export const DEFAULT_QUIZ_SETTINGS: GenerationInput = {
-  subject: "which Disney princess you are",
-  basis: "your snack choices",
+  subject: "which pasta shape matches your personality",
+  basis: "how you tackle a problem",
   questionCount: 5,
   tone: "playful",
   layout: "hero-grid",
@@ -129,7 +129,11 @@ export const mobileContentSchema = contentSchema.extend({
     .max(10),
 });
 export const quizArtworkSchema = z.object({
-  url: z.string().regex(/^\/api\/quiz-assets\/[a-f0-9-]{36}$/),
+  url: z
+    .string()
+    .regex(
+      /^(?:\/api\/quiz-assets\/[a-f0-9-]{36}|\/art\/featured\/[a-z0-9-]+\.webp)$/,
+    ),
   columns: z.number().int().min(1).max(5),
   rows: z.number().int().min(1).max(11),
   width: z.number().int().positive().max(8192),

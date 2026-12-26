@@ -60,6 +60,7 @@ import {
   type GenerationProgress,
   type GenerationStage,
 } from "./generation-response";
+import { featuredQuizByInput } from "./featured-quizzes";
 
 export class QuizBusyError extends Error {}
 
@@ -177,6 +178,12 @@ export function createQuizResolver(
       report("finishing", "active");
     };
     report("checking", "active");
+    const featured = featuredQuizByInput(input);
+    if (featured) {
+      report("checking", "complete");
+      reuseRemaining();
+      return { quiz: featured, reused: true };
+    }
     const repository = options.repository || createConvexRepository();
     const legacy = await findLegacyQuiz(
       input,

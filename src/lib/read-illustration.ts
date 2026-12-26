@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { illustrationAtlas } from "./quiz-illustrations";
 import { portraitSheets } from "./bundled-portraits";
+import { featuredArtPaths } from "./featured-quizzes";
 import { readQuizImage } from "./asset-store";
 
 export function readIllustration(
@@ -15,6 +16,11 @@ export function readIllustration(
         "public/art/category-portraits/v1",
         path.basename(url),
       ),
+    );
+  }
+  if (featuredArtPaths.has(url)) {
+    return readFile(
+      path.join(process.cwd(), "public/art/featured", path.basename(url)),
     );
   }
   if (url === illustrationAtlas.url)

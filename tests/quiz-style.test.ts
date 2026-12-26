@@ -10,7 +10,12 @@ import {
   illustrationAtlas,
   questionImage,
 } from "../src/lib/quiz-illustrations";
-import { atlasCellDataUrl } from "../src/lib/share-card";
+import { atlasCellDataUrl, renderShareCard } from "../src/lib/share-card";
+import {
+  featuredQuizById,
+  featuredQuizByInput,
+  featuredQuizzes,
+} from "../src/lib/featured-quizzes";
 import { decorationIndices, quizColours } from "../src/components/quiz-visuals";
 import { reusableFixture } from "./reusable-fixture";
 
@@ -256,4 +261,41 @@ test("legacy fallback uses the saved scene for the hero and reads ambiguous prop
   ]);
   assert.equal(route[1], 2);
   assert.ok(route[0] !== 2 && route[2] !== 2);
+});
+
+test("featured quizzes validate, resolve by ID and prompt, and render downloadable share cards", async () => {
+  assert.equal(featuredQuizzes.length, 6);
+  assert.equal(new Set(featuredQuizzes.map((entry) => entry.quiz.id)).size, 6);
+  for (const { quiz } of featuredQuizzes) {
+    assert.equal(featuredQuizById(quiz.id)?.id, quiz.id);
+    assert.equal(featuredQuizByInput(quiz.settings)?.id, quiz.id);
+    assert.ok(quiz.style?.palette);
+    assert.ok(
+      contrast(quiz.style.palette.foreground, quiz.style.palette.background) >=
+        7,
+    );
+    assert.ok(quiz.questionArtwork?.packed);
+    assert.ok(quiz.resultArtwork?.packed);
+    for (const result of quiz.results) {
+      assert.ok(result.profile?.headline);
+    }
+  }
+  const sample = featuredQuizzes[0].quiz;
+  const response = await renderShareCard(
+    sample,
+    sample.results[0].id,
+    undefined,
+    {
+      download: true,
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.match(
+    response.headers.get("Content-Disposition") ?? "",
+    /attachment; filename="buzzquiz-result\.png"/,
+  );
+  const png = Buffer.from(await response.arrayBuffer());
+  const meta = await sharp(png).metadata();
+  assert.equal(meta.width, 1200);
+  assert.equal(meta.height, 630);
 });

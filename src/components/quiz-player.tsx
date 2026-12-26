@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Download,
   LoaderCircle,
   RotateCcw,
   Share2,
@@ -32,12 +33,16 @@ import {
 
 export default function QuizPlayer({
   quiz,
+  friendResult,
   onExit,
   onShareResult,
+  resultCardUrl,
 }: {
   quiz: Quiz;
+  friendResult?: string | null;
   onExit: () => void;
   onShareResult?: (resultId: string) => void;
+  resultCardUrl?: (resultId: string) => string;
 }) {
   const portrait = quiz.resultArtwork || quiz.artwork;
   if (portrait) preload(portrait.url, { as: "image" });
@@ -235,6 +240,15 @@ export default function QuizPlayer({
                 </button>
               )}
               <div className="result-links">
+                {resultCardUrl && (
+                  <a
+                    className="quiz-secondary"
+                    href={resultCardUrl(result.id)}
+                    download="buzzquiz-result.png"
+                  >
+                    <Download size={14} /> Save card
+                  </a>
+                )}
                 <button
                   className={onShareResult ? "quiz-secondary" : "quiz-primary"}
                   onClick={onExit}
@@ -340,8 +354,12 @@ export default function QuizPlayer({
                   <ArrowLeft size={14} /> Previous question
                 </button>
               ) : (
-                <span className="quiz-meta">
-                  Pick the one that feels like you.
+                <span
+                  className={`quiz-meta${friendResult ? " friend-hook" : ""}`}
+                >
+                  {friendResult
+                    ? `Your friend got ${quizCopy(friendResult)} — see what you get.`
+                    : "Pick the one that feels like you."}
                 </span>
               )}
             </div>

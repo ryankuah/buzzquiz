@@ -45,7 +45,7 @@ export async function resolveReading(
 }
 
 export function readingKey(quiz: Quiz, selections: Record<string, string>) {
-  return `reading:${createHash("sha256")
+  return `reading:v2:${createHash("sha256")
     .update(
       JSON.stringify([
         quiz.id,

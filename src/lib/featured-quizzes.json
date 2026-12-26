@@ -1,0 +1,1706 @@
+[
+  {
+    "slug": "pasta-problem",
+    "shortTitle": "Pasta shape × problem solving",
+    "tagline": "What your mild workplace chaos reveals",
+    "previewSheet": "pantry",
+    "previewRow": 0,
+    "quiz": {
+      "title": "Which pasta shape matches your personality, based on how you tackle a problem?",
+      "description": "Five minor emergencies. One painfully accurate carbohydrate verdict.",
+      "emoji": "Artwork",
+      "results": [
+        {
+          "id": "bold",
+          "title": "Farfalle",
+          "emoji": "Artwork",
+          "description": "Dramatic bow-tie energy. You skip the instructions, invent two extra steps purely for flair, and somehow pull it off right before anyone notices you were winging it.",
+          "profile": {
+            "headline": "Skipped the manual. Still wants applause.",
+            "traits": ["Main-character flair", "Improviser", "Mildly chaotic"],
+            "paragraphs": [
+              "You treat a simple fix like an opening night. Why follow a boring three-step checklist when you can improvise a theatrical workaround at 90% speed?",
+              "Classic Farfalle: slightly impractical, occasionally undercooked in the middle, and still the first shape everyone points to on the menu."
+            ]
+          }
+        },
+        {
+          "id": "curious",
+          "title": "Fusilli",
+          "emoji": "Artwork",
+          "description": "Certified spiral brain. You said you'd take a quick five-minute look and emerged an hour later with four side quests, three edge cases, and a suspiciously good theory.",
+          "profile": {
+            "headline": "Has never taken a straight line in their life.",
+            "traits": ["Spiral brain", "Deep-dive addict", "Oddly thorough"],
+            "paragraphs": [
+              "You physically cannot fix something without understanding why it broke in 2019 first. Your detours annoy everyone right up until one of them saves the day.",
+              "Pure Fusilli: twisted, impossible to hurry, and weirdly unmatched at hanging onto every tiny detail everyone else drops."
+            ]
+          }
+        },
+        {
+          "id": "driven",
+          "title": "Penne",
+          "emoji": "Artwork",
+          "description": "All structure, zero fluff. You think you're pretty relaxed, which is hilarious to anyone who has watched you colour-code a 15-minute errand and quietly time everyone.",
+          "profile": {
+            "headline": "Thinks they're chill. Owns three label makers.",
+            "traits": ["Aggressive planner", "No fluff", "Secretly judging"],
+            "paragraphs": [
+              "You spot an inefficient system from across the room and have to sit on your hands not to reorganise it. If there isn't a checklist yet, there will be in ninety seconds.",
+              "Unmistakably Penne: clean edges, built for maximum efficiency, and genuinely offended by sloppy execution."
+            ]
+          }
+        },
+        {
+          "id": "warm",
+          "title": "Conchiglie",
+          "emoji": "Artwork",
+          "description": "Literally a tiny scoop holding the whole mess together. You say 'no worries!' at least six times a day while quietly carrying three people's half-finished tasks.",
+          "profile": {
+            "headline": "Says 'no worries' while having many worries.",
+            "traits": ["Quietly carrying", "Diplomacy pro", "Secretly tired"],
+            "paragraphs": [
+              "You notice who is drowning before they say a word and smoothly patch the gap without making a scene. Then you insist it was nothing when it was definitely something.",
+              "Total Conchiglie: warm, dependable, and constantly catching all the extra sauce everyone else spills."
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "q0",
+          "text": "A chaotic group project lands in your lap. Opening move?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q0a0",
+              "text": "Sketch a wild draft before anyone agrees",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Jumps straight into making something flashy before the requirements even exist."
+            },
+            {
+              "id": "q0a1",
+              "text": "Build a colour-coded task board immediately",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Starts assigning owners and deadlines before anyone finishes their coffee."
+            },
+            {
+              "id": "q0a2",
+              "text": "Set a timer and overthink the schedule",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Turns time-boxing into a minor philosophical investigation."
+            },
+            {
+              "id": "q0a3",
+              "text": "Quietly hand everyone the notes they forgot",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Prepared backup folders for adults who definitely should have brought their own."
+            }
+          ]
+        },
+        {
+          "id": "q1",
+          "text": "Your desk looks like a crime scene. What gets fixed first?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q1a0",
+              "text": "Untangle and coil every single loose cable",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "driven",
+              "personalityNote": "Cannot concentrate while a single charging cord is misbehaving."
+            },
+            {
+              "id": "q1a1",
+              "text": "Shove the pile aside to clear one notebook spot",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "warm",
+              "personalityNote": "Creates a tiny peaceful island inside an active disaster zone."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "Everyone is completely stuck. What do you grab?",
+          "emoji": "Artwork",
+          "layout": "stack",
+          "answers": [
+            {
+              "id": "q2a0",
+              "text": "Index cards to brutally rank every option",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Immediately introduces a scoring rubric to a casual brainstorm."
+            },
+            {
+              "id": "q2a1",
+              "text": "The whiteboard marker—stand back",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Claims the front of the room with zero plan and total confidence."
+            },
+            {
+              "id": "q2a2",
+              "text": "Cardboard and tape for a scrappy prototype",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Gives everyone something real to react to so the awkward silence ends."
+            },
+            {
+              "id": "q2a3",
+              "text": "A thick reference book for a 40-minute detour",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Disappears into background reading right when a quick decision was requested."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "One hour to prepare before a big deadline. Your play?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q3a0",
+              "text": "Draw an unnecessarily pretty mind map",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "warm",
+              "personalityNote": "Spends twelve critical minutes picking the nicest pen colour for the diagram."
+            },
+            {
+              "id": "q3a1",
+              "text": "Speed-run practice puzzles till it clicks",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "driven",
+              "personalityNote": "Pure adrenaline trial-and-error under a ticking clock."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "A friend ropes you into fixing up an old room. Your job?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q4a0",
+              "text": "Sand one shelf for two hours in peaceful silence",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Happily takes the repetitive thankless job so nobody else has to."
+            },
+            {
+              "id": "q4a1",
+              "text": "Agonise over four identical off-white paint swatches",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Swears 'Warm Alabaster' and 'Cloud Linen' have completely different vibes."
+            },
+            {
+              "id": "q4a2",
+              "text": "Swap the door handle without reading the manual",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Ends up with two mysterious leftover screws and calls it a win."
+            },
+            {
+              "id": "q4a3",
+              "text": "Measure the curtains twice and trust nobody else",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Quietly re-measures after someone else already did it."
+            }
+          ]
+        }
+      ],
+      "id": "11111111-4000-4000-8000-000000000001",
+      "createdAt": "2026-12-25T00:00:00.000Z",
+      "source": "ai",
+      "settings": {
+        "subject": "which pasta shape matches your personality",
+        "basis": "how you tackle a problem",
+        "questionCount": 5,
+        "tone": "playful",
+        "layout": "hero-grid",
+        "theme": "foodie"
+      },
+      "questionArtwork": {
+        "url": "/art/featured/pasta-problem-questions.webp",
+        "columns": 5,
+        "rows": 6,
+        "width": 1920,
+        "height": 2304,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "resultArtwork": {
+        "url": "/art/featured/pasta-problem-results.webp",
+        "columns": 2,
+        "rows": 2,
+        "width": 640,
+        "height": 640,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "backgroundIndex": 25,
+      "style": {
+        "palette": {
+          "background": "#fdeadf",
+          "foreground": "#512502",
+          "accent": "#b79e0f",
+          "dark": false
+        },
+        "typeface": "techy",
+        "decorations": 4
+      }
+    }
+  },
+  {
+    "slug": "urban-bird",
+    "shortTitle": "Urban bird × group-chat energy",
+    "tagline": "Pigeon, Crow, Cockatoo, or Mallard?",
+    "previewSheet": "wildlife",
+    "previewRow": 2,
+    "quiz": {
+      "title": "Which urban bird matches your personality, based on your group-chat energy?",
+      "description": "Your friends already know which city bird you are. Time to admit it.",
+      "emoji": "Artwork",
+      "results": [
+        {
+          "id": "warm",
+          "title": "Pigeon",
+          "emoji": "Artwork",
+          "description": "Thrives on mild chaos and lukewarm carbs. Unbothered, slightly feral, and guaranteed to show up ten minutes early if somebody mentions free snacks.",
+          "profile": {
+            "headline": "Unbothered, loyal, and motivated by carbs.",
+            "traits": ["Mildly feral", "Zero ego", "Always down"],
+            "paragraphs": [
+              "You can adapt to any group, any venue, and any questionable last-minute change of plans. You don't need luxury—just good company and a plate of chips.",
+              "Iconic Pigeon energy: underestimated by strangers, weirdly resilient, and somehow the reason the whole flock still hangs out."
+            ]
+          }
+        },
+        {
+          "id": "curious",
+          "title": "Crow",
+          "emoji": "Artwork",
+          "description": "Suspiciously observant and capable of holding a petty grudge from 2022. You lurk in the chat for three days, then drop one unhinged meme that nails the whole situation.",
+          "profile": {
+            "headline": "Remembers everything. Collects weird trivia.",
+            "traits": ["Petty memory", "Lurker sniper", "Shiny-thing brain"],
+            "paragraphs": [
+              "You don't talk the most, which fools people into thinking you aren't tracking every single subplot. If you bring a friend a gift, it's strangely specific and mildly ominous.",
+              "Peak Crow behaviour: sharp, selective about who gets your loyalty, and way too smart to fall for bad plans."
+            ]
+          }
+        },
+        {
+          "id": "bold",
+          "title": "Cockatoo",
+          "emoji": "Artwork",
+          "description": "Zero indoor voice and proud of it. You arrive loud, derail a calm evening purely to see what happens, and get completely forgiven because you're entertaining.",
+          "profile": {
+            "headline": "Zero indoor voice. Maximum entertainment.",
+            "traits": ["Loud entrance", "Chaos gremlin", "Oddly charming"],
+            "paragraphs": [
+              "You have never once sent a single text when six rapid-fire messages in all caps would do. Subtlety feels like a wasted opportunity.",
+              "Undeniably a Cockatoo: bright, chaotic, mildly destructive to a quiet room, and impossible to stay mad at."
+            ]
+          }
+        },
+        {
+          "id": "driven",
+          "title": "Mallard",
+          "emoji": "Artwork",
+          "description": "Looks serenely put-together on the surface while paddling furiously underneath. You've already checked the parking situation, booked the table, and made a poll.",
+          "profile": {
+            "headline": "Calm face. Paddling furiously underneath.",
+            "traits": ["Poll creator", "Secretly stressed", "Logistics boss"],
+            "paragraphs": [
+              "Without you, the group chat would still be saying 'sometime next week?' in November. You act breezy about plans that took you forty minutes to coordinate.",
+              "Pure Mallard: gliding smoothly across the pond while silently doing all the operational heavy lifting."
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "q0",
+          "text": "You join a chaotic group video call. First move?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q0a0",
+              "text": "Shove a pet straight into the webcam",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Instantly improves morale by letting an animal hijack the call."
+            },
+            {
+              "id": "q0a1",
+              "text": "Hold up a deeply unhinged doodle",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Brings bizarre visual props to a completely normal catch-up."
+            },
+            {
+              "id": "q0a2",
+              "text": "Launch into an unsolicited guitar riff",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Turns every muted silence into an impromptu live performance."
+            },
+            {
+              "id": "q0a3",
+              "text": "Raise a mug and steer everyone back on topic",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Calmly runs a casual friend call like a crisp stand-up meeting."
+            }
+          ]
+        },
+        {
+          "id": "q1",
+          "text": "You walk into a party where you only know the host.",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q1a0",
+              "text": "Wave wildly across the room to lock eyes",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "warm",
+              "personalityNote": "Announces their arrival at full volume so the awkward part ends fast."
+            },
+            {
+              "id": "q1a1",
+              "text": "Hide by the vinyl crate and study the sleeves",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "driven",
+              "personalityNote": "Uses curated physical media as social camouflage."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "Your friend lands their dream job. How do you celebrate?",
+          "emoji": "Artwork",
+          "layout": "stack",
+          "answers": [
+            {
+              "id": "q2a0",
+              "text": "Write a weirdly specific, heartfelt card",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "References an inside joke from four years ago that makes them tear up."
+            },
+            {
+              "id": "q2a1",
+              "text": "Show up with a tray of emergency brownies",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Expresses deep affection almost exclusively through baked goods."
+            },
+            {
+              "id": "q2a2",
+              "text": "Arrive with an obnoxious amount of balloons",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Makes sure the entire street knows a celebration is happening."
+            },
+            {
+              "id": "q2a3",
+              "text": "Direct everyone into formation for the group photo",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Refuses to let a milestone pass without properly lit documentation."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "Game night is at yours in twenty minutes. Priority one?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q3a0",
+              "text": "Wire up the projector like a stadium event",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "driven",
+              "personalityNote": "Over-engineers the living room AV setup for a casual Tuesday."
+            },
+            {
+              "id": "q3a1",
+              "text": "Put out three massive snack bowls and relax",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "warm",
+              "personalityNote": "Knows that unlimited crisps solve 95% of hosting stress."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "Someone brings an unannounced +1 to dinner. Your reaction?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q4a0",
+              "text": "Set an extra place without breaking stride",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Handles sudden headcount changes like a seasoned restaurant manager."
+            },
+            {
+              "id": "q4a1",
+              "text": "Slice the loaf slightly thinner so nobody notices",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Quietly performs portion-control diplomacy behind the scenes."
+            },
+            {
+              "id": "q4a2",
+              "text": "Rearrange the whole table layout mid-chat",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Treats an extra guest as a fascinating spatial-optimisation problem."
+            },
+            {
+              "id": "q4a3",
+              "text": "Drag over a wobbly stool and yell 'squeeze in!'",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Turns minor logistical chaos into instant chaotic hospitality."
+            }
+          ]
+        }
+      ],
+      "id": "11111111-4000-4000-8000-000000000002",
+      "createdAt": "2026-12-25T00:00:00.000Z",
+      "source": "ai",
+      "settings": {
+        "subject": "which urban bird matches your personality",
+        "basis": "your group-chat energy",
+        "questionCount": 5,
+        "tone": "playful",
+        "layout": "hero-grid",
+        "theme": "foodie"
+      },
+      "questionArtwork": {
+        "url": "/art/featured/urban-bird-questions.webp",
+        "columns": 5,
+        "rows": 6,
+        "width": 1920,
+        "height": 2304,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "resultArtwork": {
+        "url": "/art/featured/urban-bird-results.webp",
+        "columns": 2,
+        "rows": 2,
+        "width": 640,
+        "height": 640,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "backgroundIndex": 25,
+      "style": {
+        "palette": {
+          "background": "#f7efcb",
+          "foreground": "#3c3301",
+          "accent": "#ec7b23",
+          "dark": false
+        },
+        "typeface": "rounded",
+        "decorations": 4
+      }
+    }
+  },
+  {
+    "slug": "coffee-order",
+    "shortTitle": "Coffee order × café habits",
+    "tagline": "What your pastry impulse-buy gives away",
+    "previewSheet": "cafe",
+    "previewRow": 1,
+    "quiz": {
+      "title": "Which coffee order matches your personality, based on your café habits?",
+      "description": "Pick a seat, a brewer, and the pastry you swore you weren't getting.",
+      "emoji": "Artwork",
+      "results": [
+        {
+          "id": "driven",
+          "title": "Espresso",
+          "emoji": "Artwork",
+          "description": "Sends three-word emails with zero exclamation marks and genuinely thinks that's warm. You know what you want, you're already moving, and small talk costs valuable minutes.",
+          "profile": {
+            "headline": "No exclamation marks. Refuses to elaborate.",
+            "traits": ["Zero small talk", "High voltage", "Weirdly respected"],
+            "paragraphs": [
+              "You walk up to the counter already knowing your order and quietly die inside behind anyone who asks 'what's good here?'. Efficiency is your love language.",
+              "Pure Espresso: concentrated, slightly intimidating before 9am, and somehow the person everyone calls when things actually matter."
+            ]
+          }
+        },
+        {
+          "id": "warm",
+          "title": "Cappuccino",
+          "emoji": "Artwork",
+          "description": "The friend who says 'let's catch up soon!' and actually sends a calendar invite with three time options. Warm, dependable, and quietly keeping everyone's mood afloat.",
+          "profile": {
+            "headline": "Actually follows through on 'let's catch up'.",
+            "traits": ["Cosy energy", "Reliable friend", "Secretly structured"],
+            "paragraphs": [
+              "You remember everyone's drink order, save the good booth, and somehow turn a 20-minute coffee run into a two-hour therapy session.",
+              "Total Cappuccino: balanced, comforting, and classic for a reason—even if you occasionally get cinnamon on your nose."
+            ]
+          }
+        },
+        {
+          "id": "bold",
+          "title": "Iced latte",
+          "emoji": "Artwork",
+          "description": "Ordering iced coffee in sideways rain purely as a lifestyle choice. You are chronically six minutes late, holding a full cup, and somehow still the fun one.",
+          "profile": {
+            "headline": "Six minutes late, holding an iced coffee.",
+            "traits": ["Weather-proof", "Impulse buyer", "Fun trouble"],
+            "paragraphs": [
+              "You swore you were only stopping in for a quick caffeine hit, then left with a full meal and a new acquaintance. Restraint is for other people.",
+              "Classic Iced Latte: loud ice rattle, questionable timing, and an undeniable boost to any room you walk into."
+            ]
+          }
+        },
+        {
+          "id": "curious",
+          "title": "Pour-over",
+          "emoji": "Artwork",
+          "description": "Owns a kitchen scale specifically for beans and will politely correct someone's water temperature. You think you're low-key; your friends think you run a small lab.",
+          "profile": {
+            "headline": "Has strong opinions about water temperature.",
+            "traits": ["Quietly picky", "Taste snob", "Niche researcher"],
+            "paragraphs": [
+              "You read the origin notes on the bag and notice when a café changes milk brands. You're not pretentious—you just deeply respect the craft, okay?",
+              "Unmistakably Pour-Over: patient, hyper-specific, and willing to wait eight extra minutes for something 4% better."
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "q0",
+          "text": "You walk into a busy café solo. Where are you sitting?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q0a0",
+              "text": "Window counter—laptop out, zero eye contact",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Treats a cosy neighbourhood café like a focused solo cockpit."
+            },
+            {
+              "id": "q0a1",
+              "text": "The velvet booth, saving room for friends",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Claims the softest real estate in the building for comfort and company."
+            },
+            {
+              "id": "q0a2",
+              "text": "Pavement table for prime people-watching",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Needs a front-row seat to sidewalk drama regardless of temperature."
+            },
+            {
+              "id": "q0a3",
+              "text": "Long communal table to eavesdrop subtly",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Pretends to read while absorbing three neighbouring conversations."
+            }
+          ]
+        },
+        {
+          "id": "q1",
+          "text": "Brewing coffee at home on a slow Sunday. Pick your weapon.",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q1a0",
+              "text": "Stovetop moka pot—loud, dramatic, chaotic",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "warm",
+              "personalityNote": "Prefers kitchen gear that hisses violently to announce breakfast."
+            },
+            {
+              "id": "q1a1",
+              "text": "Glass siphon that looks like a chemistry lab",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "driven",
+              "personalityNote": "Will happily wash six delicate glass parts for one elite cup."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "You swore you'd 'just get coffee.' Which cake breaks you?",
+          "emoji": "Artwork",
+          "layout": "stack",
+          "answers": [
+            {
+              "id": "q2a0",
+              "text": "Carrot cake—it basically counts as a vegetable",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Expert at wholesome self-deception around morning frosting."
+            },
+            {
+              "id": "q2a1",
+              "text": "Black Forest cake at 10am with zero shame",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Refuses to let arbitrary clock rules police chocolate intake."
+            },
+            {
+              "id": "q2a2",
+              "text": "Basque cheesecake—the burnt top is the point",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Immediately gravitates to whichever dessert sounds most artisanal."
+            },
+            {
+              "id": "q2a3",
+              "text": "Lemon drizzle—clean, sharp, no messy frosting",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Picks the pastry with the best flavour-to-napkin ratio."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "Impulse bakery grab while waiting for your name?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q3a0",
+              "text": "Cardamom knot—instantly feels European",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "warm",
+              "personalityNote": "One bite away from buying a linen apron and moving to Stockholm."
+            },
+            {
+              "id": "q3a1",
+              "text": "Kouign-amann—pure caramelised butter chaos",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "driven",
+              "personalityNote": "Goes straight for the crunchiest, highest-stakes pastry on the tray."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "You stayed past noon. What's the café lunch order?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q4a0",
+              "text": "Spinach quiche—fork-only, back to work",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Evaluates lunch strictly on whether one hand stays free for typing."
+            },
+            {
+              "id": "q4a1",
+              "text": "Croque monsieur drowning in browned cheese",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Commits fully to a post-lunch nap and regrets nothing."
+            },
+            {
+              "id": "q4a2",
+              "text": "Stuffed jacket potato for maximum comfort",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Wants lunch to feel like a warm blanket with chives on top."
+            },
+            {
+              "id": "q4a3",
+              "text": "Tomato galette I'll definitely photograph first",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Nobody is allowed to touch the table until the overhead shot is done."
+            }
+          ]
+        }
+      ],
+      "id": "11111111-4000-4000-8000-000000000003",
+      "createdAt": "2026-12-25T00:00:00.000Z",
+      "source": "ai",
+      "settings": {
+        "subject": "which coffee order matches your personality",
+        "basis": "your café habits",
+        "questionCount": 5,
+        "tone": "playful",
+        "layout": "hero-grid",
+        "theme": "foodie"
+      },
+      "questionArtwork": {
+        "url": "/art/featured/coffee-order-questions.webp",
+        "columns": 5,
+        "rows": 6,
+        "width": 1920,
+        "height": 2304,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "resultArtwork": {
+        "url": "/art/featured/coffee-order-results.webp",
+        "columns": 2,
+        "rows": 2,
+        "width": 640,
+        "height": 640,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "backgroundIndex": 25,
+      "style": {
+        "palette": {
+          "background": "#fcebe0",
+          "foreground": "#512502",
+          "accent": "#b79e08",
+          "dark": false
+        },
+        "typeface": "storybook",
+        "decorations": 4
+      }
+    }
+  },
+  {
+    "slug": "city-saturday",
+    "shortTitle": "City × your ideal Saturday",
+    "tagline": "Relocation advice from your day off",
+    "previewSheet": "destinations",
+    "previewRow": 0,
+    "quiz": {
+      "title": "Which city you belong in, based on your ideal Saturday?",
+      "description": "Tell us how you spend a free Saturday and we'll judge your postcode.",
+      "emoji": "Artwork",
+      "results": [
+        {
+          "id": "curious",
+          "title": "Paris",
+          "emoji": "Artwork",
+          "description": "Romanticises buying a loaf of bread like it's an indie film. You have deeply specific opinions about lighting, bookstores, and why everyone else's itinerary is too rushed.",
+          "profile": {
+            "headline": "Romanticises errands like an arthouse film.",
+            "traits": ["Bookshop drifter", "Quietly snobby", "Aesthetic radar"],
+            "paragraphs": [
+              "You can turn a twenty-minute walk into a two-hour detour because a doorway looked interesting. Honestly, your taste is great—you just know it a little too well.",
+              "Pure Paris: unhurried, slightly judgy about bad coffee, and happiest when a Saturday has zero spreadsheet energy."
+            ]
+          }
+        },
+        {
+          "id": "bold",
+          "title": "Sydney",
+          "emoji": "Artwork",
+          "description": "Already finished a 7am walk before anyone else woke up and will casually mention it twice before lunch. Sun-powered, upbeat, and aggressively outdoorsy on weekends.",
+          "profile": {
+            "headline": "Did a 7am walk and will mention it twice.",
+            "traits": ["Sun-powered", "Too energetic", "Main-character vibes"],
+            "paragraphs": [
+              "Your idea of 'taking it easy' still involves twelve thousand steps, fresh flowers, and spontaneous plans by noon. Rain feels like a personal insult.",
+              "Peak Sydney: bright, bold, effortlessly social, and somehow always carrying a tote bag that looks curated."
+            ]
+          }
+        },
+        {
+          "id": "warm",
+          "title": "London",
+          "emoji": "Artwork",
+          "description": "Complains about the weather as a bonding ritual, then happily lingers in a cosy spot for four straight hours anyway. Dry humour, elite loyalty, undefeated rainy-day game.",
+          "profile": {
+            "headline": "Elite rainy-day game. Mildly sarcastic.",
+            "traits": ["Dry humour", "Cosy loyalist", "Zero rush"],
+            "paragraphs": [
+              "A sudden downpour doesn't ruin your Saturday—it validates your whole aesthetic. You're the friend who turns cancelled plans into the best afternoon of the month.",
+              "Total London: understated, sharply funny, and permanently one step away from tea, takeaway, and a long chat."
+            ]
+          }
+        },
+        {
+          "id": "driven",
+          "title": "New York City",
+          "emoji": "Artwork",
+          "description": "Walks at six kilometres an hour on a day off and gets visibly annoyed behind slow tourists. You call a four-stop Saturday with two errands and brunch 'doing nothing.'",
+          "profile": {
+            "headline": "Walks too fast on a relaxing day off.",
+            "traits": ["Speed walker", "Booked & busy", "High standards"],
+            "paragraphs": [
+              "Even your rest days have pacing, momentum, and a suspiciously optimised route. You love spontaneity—as long as it's efficient and worth leaving the apartment for.",
+              "Unmistakably New York: sharp, restless, secretly ambitious about leisure, and allergic to wasting a good Saturday."
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "q0",
+          "text": "Saturday has zero alarms. What actually gets you moving?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q0a0",
+              "text": "Hand-brewing coffee like a slow-living reel",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Refuses to start the weekend without a slightly theatrical beverage ritual."
+            },
+            {
+              "id": "q0a1",
+              "text": "Reading the paper for ninety unhurried minutes",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Treats Saturday morning inertia as a protected human right."
+            },
+            {
+              "id": "q0a2",
+              "text": "Rolling out a yoga mat so I can brag by 9am",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Needs an early wellness win to feel superior for the next twelve hours."
+            },
+            {
+              "id": "q0a3",
+              "text": "Firing up the waffle iron for a full spread",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Turns weekend breakfast into an ambitious production with toppings."
+            }
+          ]
+        },
+        {
+          "id": "q1",
+          "text": "Sudden downpour kills your outdoor plans. Now what?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q1a0",
+              "text": "Board games that get weirdly competitive",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "warm",
+              "personalityNote": "Starts friendly, ends debating a rulebook paragraph at high volume."
+            },
+            {
+              "id": "q1a1",
+              "text": "Curled on the window seat reading till dusk",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "driven",
+              "personalityNote": "Secretly relieved the rain gave them permission to cancel everything."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "Free hour downtown with a friend. Where do you get sidetracked?",
+          "emoji": "Artwork",
+          "layout": "stack",
+          "answers": [
+            {
+              "id": "q2a0",
+              "text": "Squeezing into a retro photo booth",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Cannot walk past a novelty booth without forcing four dramatic poses."
+            },
+            {
+              "id": "q2a1",
+              "text": "Watching a street guitarist for three whole songs",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Actually slows down to appreciate a moment everyone else speeds past."
+            },
+            {
+              "id": "q2a2",
+              "text": "Buying way too many flowers at the corner stall",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Leaves the house for one errand and returns carrying a full bouquet."
+            },
+            {
+              "id": "q2a3",
+              "text": "Losing forty minutes at a sidewalk book cart",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Promises 'just a quick browse' and forgets their friend is standing outside."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "Rain hits ten minutes before you walk out the door.",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q3a0",
+              "text": "Grab a folding umbrella and complain warmly",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "warm",
+              "personalityNote": "Prepared for drizzle and fully ready to narrate the misery of wet shoes."
+            },
+            {
+              "id": "q3a1",
+              "text": "Grab a waterproof pack and power-walk anyway",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "driven",
+              "personalityNote": "Refuses to let weather negotiate with their Saturday schedule."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "Plans cancel early. What comes home in your tote bag?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q4a0",
+              "text": "A battered second-hand novel I didn't plan to buy",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Already owns fourteen unread books and feels zero hesitation adding a fifteenth."
+            },
+            {
+              "id": "q4a1",
+              "text": "Fresh tulips strictly for main-character energy",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Treats brown-paper-wrapped flowers as an essential sidewalk prop."
+            },
+            {
+              "id": "q4a2",
+              "text": "Art supplies for a hobby I'll abandon Tuesday",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Buys full-pro starter kits for brand-new interests with reckless optimism."
+            },
+            {
+              "id": "q4a3",
+              "text": "Hot takeaway dinner and zero regrets",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Knows peak Saturday luxury is eating noodles out of a carton on the sofa."
+            }
+          ]
+        }
+      ],
+      "id": "11111111-4000-4000-8000-000000000004",
+      "createdAt": "2026-12-25T00:00:00.000Z",
+      "source": "ai",
+      "settings": {
+        "subject": "which city you belong in",
+        "basis": "your ideal Saturday",
+        "questionCount": 5,
+        "tone": "playful",
+        "layout": "hero-grid",
+        "theme": "foodie"
+      },
+      "questionArtwork": {
+        "url": "/art/featured/city-saturday-questions.webp",
+        "columns": 5,
+        "rows": 6,
+        "width": 1920,
+        "height": 2304,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "resultArtwork": {
+        "url": "/art/featured/city-saturday-results.webp",
+        "columns": 2,
+        "rows": 2,
+        "width": 640,
+        "height": 640,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "backgroundIndex": 25,
+      "style": {
+        "palette": {
+          "background": "#e2f0ff",
+          "foreground": "#00355b",
+          "accent": "#db890b",
+          "dark": false
+        },
+        "typeface": "elegant",
+        "decorations": 4
+      }
+    }
+  },
+  {
+    "slug": "houseplant-care",
+    "shortTitle": "Houseplant × how you show care",
+    "tagline": "Low-maintenance Pothos or dramatic Orchid?",
+    "previewSheet": "natural-world",
+    "previewRow": 0,
+    "quiz": {
+      "title": "Which houseplant matches your personality, based on how you show care?",
+      "description": "Five favours for friends. One brutally honest windowsill diagnosis.",
+      "emoji": "Artwork",
+      "results": [
+        {
+          "id": "bold",
+          "title": "Monstera",
+          "emoji": "Artwork",
+          "description": "Takes up half the living room and still expects compliments. Generous, slightly theatrical, and worth every inch of space—even when you make a simple favour into a production.",
+          "profile": {
+            "headline": "Takes up half the room. Worth every inch.",
+            "traits": [
+              "Big gestures",
+              "Slightly dramatic",
+              "Impossible to miss"
+            ],
+            "paragraphs": [
+              "You don't do subtle favours. If you're helping a friend, you're bringing flowers, walking the dog, and somehow reorganising their whole afternoon.",
+              "Classic Monstera: thriving loudly in the best window, iconic in photos, and genuinely carrying the vibe of the entire room."
+            ]
+          }
+        },
+        {
+          "id": "driven",
+          "title": "Cactus",
+          "emoji": "Artwork",
+          "description": "Acts mildly prickly about feelings, then quietly fixes your friend's broken sink and waters their plants without asking for credit. Tough exterior, fiercely loyal core.",
+          "profile": {
+            "headline": "Acts prickly. Secretly fixes everything.",
+            "traits": ["Acts of service", "Low drama", "Fiercely loyal"],
+            "paragraphs": [
+              "You hate gushy speeches, so you express love through crisp towels, wiped counters, and practical favours nobody asked you to do.",
+              "Pure Cactus: needs personal space, refuses to be fussed over, and will outlast everyone else when things get rough."
+            ]
+          }
+        },
+        {
+          "id": "curious",
+          "title": "Orchid",
+          "emoji": "Artwork",
+          "description": "You insist you're super chill and low maintenance. You are not. You care deeply through tiny aesthetic details, and if the vibe drops two degrees you're quietly retreating for a week.",
+          "profile": {
+            "headline": "Claims to be chill. Needs exact lighting.",
+            "traits": [
+              "High standards",
+              "Detail-obsessed",
+              "Secretly sensitive"
+            ],
+            "paragraphs": [
+              "You polish the wine glasses, obsess over lamp warmth, and choose gifts with scary precision. You notice everything—which is a blessing and a curse.",
+              "Undeniably an Orchid: gorgeous taste, deeply thoughtful, and one harsh overhead fluorescent bulb away from going home early."
+            ]
+          }
+        },
+        {
+          "id": "warm",
+          "title": "Pothos",
+          "emoji": "Artwork",
+          "description": "Thrives on goodwill, mild chaos, and zero recognition. You're the friend who drops off soup, packs everyone's leftovers, and somehow keeps the entire group alive.",
+          "profile": {
+            "headline": "Keeps the whole friend group alive.",
+            "traits": ["Soup dropper", "Unkillable warmth", "Zero ego"],
+            "paragraphs": [
+              "People lean on you constantly because you make caring look effortless. Just remember you're allowed to ask for water too once in a while.",
+              "Peak Pothos: easy to love, endlessly forgiving, and quietly trailing into every corner of your friends' lives."
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "q0",
+          "text": "Your friend had an awful week. What do you actually do?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q0a0",
+              "text": "Drop off a giant pot of soup without making it weird",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Quietly delivers comfort food and slips out before it gets awkward."
+            },
+            {
+              "id": "q0a1",
+              "text": "Take their dog for an hour so they can collapse",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Solves emotional burnout through immediate high-energy action."
+            },
+            {
+              "id": "q0a2",
+              "text": "Bring a 1,000-piece puzzle for distraction therapy",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Knows nothing quiets a spiral like hunting for edge pieces."
+            },
+            {
+              "id": "q0a3",
+              "text": "Quietly water their plants and tackle one chore",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Shows affection by silently eliminating nagging household tasks."
+            }
+          ]
+        },
+        {
+          "id": "q1",
+          "text": "A friend is moving house. Which job do you claim?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q1a0",
+              "text": "Label every room key like a boutique hotel",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "driven",
+              "personalityNote": "Brings order and crisp handwriting to moving-day anarchy."
+            },
+            {
+              "id": "q1a1",
+              "text": "Escort the houseplants in the front seat like VIPs",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "warm",
+              "personalityNote": "Buckles a ficus into the passenger seat without blinking."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "Dinner at a friend's ends. How do you help clean up?",
+          "emoji": "Artwork",
+          "layout": "stack",
+          "answers": [
+            {
+              "id": "q2a0",
+              "text": "Stack every plate in one dangerously tall tower",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Refuses to make two trips to the kitchen out of pure pride."
+            },
+            {
+              "id": "q2a1",
+              "text": "Polish the wine glasses like a Michelin shift",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Holds glassware up to the light to inspect for water spots."
+            },
+            {
+              "id": "q2a2",
+              "text": "Pack everyone's leftovers into neat containers",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Makes sure nobody goes home empty-handed or hungry tomorrow."
+            },
+            {
+              "id": "q2a3",
+              "text": "Wipe down the counters before anyone asks",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Already has the spray bottle out while people are still sitting."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "Someone moves in next door. What do you knock with?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q3a0",
+              "text": "A potted plant that quietly tests their survival skills",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "warm",
+              "personalityNote": "A lovely welcome gift that also acts as a subtle responsibility quiz."
+            },
+            {
+              "id": "q3a1",
+              "text": "A homemade pie to establish dominance immediately",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "driven",
+              "personalityNote": "Sets an intimidatingly high neighbourhood hospitality bar on day one."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "A guest stays over. What's the one detail you insist on?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q4a0",
+              "text": "Crisply folded towels—hotel standards only",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Judges their own spare room like a five-star hospitality inspector."
+            },
+            {
+              "id": "q4a1",
+              "text": "A bedside water carafe for 2am hydration",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Anticipates middle-of-the-night thirst so guests never have to creep downstairs."
+            },
+            {
+              "id": "q4a2",
+              "text": "A warm lamp with immaculate mood lighting",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Considers harsh overhead bedroom lighting a minor crime."
+            },
+            {
+              "id": "q4a3",
+              "text": "Fresh garden flowers so they feel pampered",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Goes slightly overboard to make a friend's overnight stay feel like a retreat."
+            }
+          ]
+        }
+      ],
+      "id": "11111111-4000-4000-8000-000000000005",
+      "createdAt": "2026-12-25T00:00:00.000Z",
+      "source": "ai",
+      "settings": {
+        "subject": "which houseplant matches your personality",
+        "basis": "how you show care",
+        "questionCount": 5,
+        "tone": "playful",
+        "layout": "hero-grid",
+        "theme": "foodie"
+      },
+      "questionArtwork": {
+        "url": "/art/featured/houseplant-care-questions.webp",
+        "columns": 5,
+        "rows": 6,
+        "width": 1920,
+        "height": 2304,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "resultArtwork": {
+        "url": "/art/featured/houseplant-care-results.webp",
+        "columns": 2,
+        "rows": 2,
+        "width": 640,
+        "height": 640,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "backgroundIndex": 25,
+      "style": {
+        "palette": {
+          "background": "#eef3cd",
+          "foreground": "#343601",
+          "accent": "#e58039",
+          "dark": false
+        },
+        "typeface": "handwritten",
+        "decorations": 4
+      }
+    }
+  },
+  {
+    "slug": "breakfast-morning",
+    "shortTitle": "Breakfast × your morning habits",
+    "tagline": "Flaky Croissant or no-nonsense Fried Egg?",
+    "previewSheet": "pantry",
+    "previewRow": 2,
+    "quiz": {
+      "title": "Which breakfast food matches your personality, based on your morning habits?",
+      "description": "Be honest about who you are before 9am. We'll assign the plate.",
+      "emoji": "Artwork",
+      "results": [
+        {
+          "id": "curious",
+          "title": "Croissant",
+          "emoji": "Artwork",
+          "description": "Delicate, layered, and mildly flaky. You have elite taste in tiny luxuries and leave a trail of crumbs and unfinished side projects everywhere you go.",
+          "profile": {
+            "headline": "Layered, fancy, and mildly flaky.",
+            "traits": ["Little-treat addict", "Softly chaotic", "Elite taste"],
+            "paragraphs": [
+              "You paid too much for a specialty spread and will defend that purchase with passion. Mornings only work when they feel at least 15% indulgent.",
+              "Classic Croissant: impressive exterior, soft centre, and guaranteed to make a small mess of a serious occasion."
+            ]
+          }
+        },
+        {
+          "id": "bold",
+          "title": "Pancakes",
+          "emoji": "Artwork",
+          "description": "Cannot do anything halfway. You wake up ten minutes early and somehow turn an ordinary Tuesday into a full production with toppings, music, and zero chill.",
+          "profile": {
+            "headline": "Turns Tuesday into a full production.",
+            "traits": [
+              "Extra toppings",
+              "Big morning energy",
+              "Zero restraint"
+            ],
+            "paragraphs": [
+              "Why eat a quiet piece of toast when you could stack three layers of carbs and call it fuel? Your enthusiasm is slightly alarming before 8:30am, yet strangely contagious.",
+              "Pure Pancakes: generous, loud, impossible to ignore, and completely unapologetic about wanting dessert for breakfast."
+            ]
+          }
+        },
+        {
+          "id": "driven",
+          "title": "Fried egg",
+          "emoji": "Artwork",
+          "description": "Crispy edges and zero small talk before 9am. Reliable, fast, slightly salty if rushed—you've already mentally finished three tasks while everyone else is still blinking.",
+          "profile": {
+            "headline": "Crispy edges. No small talk before 9am.",
+            "traits": ["Fast starter", "Slightly salty", "Gets it done"],
+            "paragraphs": [
+              "You write an ambitious morning list, judge clunky routines, and prefer food that delivers maximum payoff in under four minutes.",
+              "Unmistakably a Fried Egg: sharp, dependable, no fluff—just don't poke the yolk before you've had caffeine."
+            ]
+          }
+        },
+        {
+          "id": "warm",
+          "title": "Rice porridge",
+          "emoji": "Artwork",
+          "description": "Pure, restorative calm. You refuse to be rushed in the morning and are the exact person your friends text first when their day completely unravels.",
+          "profile": {
+            "headline": "Refuses to be rushed before 10am.",
+            "traits": ["Slow starter", "Pure comfort", "Safe harbour"],
+            "paragraphs": [
+              "While everyone else sprints into the morning like they're late for a flight, you steep tea, stare thoughtfully at the wall, and protect your peace.",
+              "Total Rice Porridge: soothing, deeply grounding, and somehow ten times more comforting than anything flashy."
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "q0",
+          "text": "You wake up 15 minutes early by accident. What happens?",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q0a0",
+              "text": "Throw the curtains open like a morning person",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Aggressively performs sunlight enthusiasm to convince themselves it's real."
+            },
+            {
+              "id": "q0a1",
+              "text": "Inspect the windowsill herbs like a botanist",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Gets completely absorbed checking one tiny basil leaf while running late."
+            },
+            {
+              "id": "q0a2",
+              "text": "Write an ambitious to-do list I'll half-finish",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Feels deeply productive just formatting the morning checklist."
+            },
+            {
+              "id": "q0a3",
+              "text": "Steep a quiet pot of tea and stare at a wall",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Needs twenty uninterrupted minutes for their soul to re-enter their body."
+            }
+          ]
+        },
+        {
+          "id": "q1",
+          "text": "Hot toast just popped up. Which jar are you opening?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q1a0",
+              "text": "Pistachio butter—yes, I paid too much for it",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "driven",
+              "personalityNote": "Treats artisanal pantry jars as a completely justified investment."
+            },
+            {
+              "id": "q1a1",
+              "text": "Tangy lemon curd piled recklessly thick",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "warm",
+              "personalityNote": "Measures spread portions strictly with their heart, not a knife."
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "Four ways to do eggs. Don't overthink it.",
+          "emoji": "Artwork",
+          "layout": "stack",
+          "answers": [
+            {
+              "id": "q2a0",
+              "text": "Sizzling shakshuka straight out of the skillet",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Wants breakfast to arrive bubbling and dramatic."
+            },
+            {
+              "id": "q2a1",
+              "text": "A tidy folded herb omelette, zero fuss",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Appreciates crisp technique and zero yolk spills on their sleeve."
+            },
+            {
+              "id": "q2a2",
+              "text": "Eggs Benedict—extra hollandaise, no apologies",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Only orders things at brunch they refuse to attempt washing up at home."
+            },
+            {
+              "id": "q2a3",
+              "text": "Soft-boiled egg with toast soldiers like a kid",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Never outgrew cosy nostalgic breakfast rituals and shouldn't have to."
+            }
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "You get one brunch side. Choose wisely.",
+          "emoji": "Artwork",
+          "layout": "hero-grid",
+          "answers": [
+            {
+              "id": "q3a0",
+              "text": "Crispy hash brown—non-negotiable carb tax",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": "warm",
+              "personalityNote": "Judges every café on the crunch factor of its potato side."
+            },
+            {
+              "id": "q3a1",
+              "text": "Charred grilled halloumi, obviously",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": "driven",
+              "personalityNote": "Will pay the extra $7 for squeaky grilled cheese every single time."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "The waffle iron pops open. What goes on top first?",
+          "emoji": "Artwork",
+          "layout": "card-grid",
+          "answers": [
+            {
+              "id": "q4a0",
+              "text": "Warm blueberry compote everywhere",
+              "emoji": "Artwork",
+              "resultId": "warm",
+              "secondaryResultId": null,
+              "personalityNote": "Goes straight for warm, comforting, slightly sticky nostalgia."
+            },
+            {
+              "id": "q4a1",
+              "text": "Whipped mascarpone—fancy for no reason",
+              "emoji": "Artwork",
+              "resultId": "curious",
+              "secondaryResultId": null,
+              "personalityNote": "Upgrades regular whipped cream just to feel something."
+            },
+            {
+              "id": "q4a2",
+              "text": "Caramelised banana turning breakfast into dessert",
+              "emoji": "Artwork",
+              "resultId": "bold",
+              "secondaryResultId": null,
+              "personalityNote": "Zero boundary between brunch and an all-out sundae."
+            },
+            {
+              "id": "q4a3",
+              "text": "Crushed pistachios for maximum crunch",
+              "emoji": "Artwork",
+              "resultId": "driven",
+              "secondaryResultId": null,
+              "personalityNote": "Cares deeply about structural texture balance in every bite."
+            }
+          ]
+        }
+      ],
+      "id": "11111111-4000-4000-8000-000000000006",
+      "createdAt": "2026-12-25T00:00:00.000Z",
+      "source": "ai",
+      "settings": {
+        "subject": "which breakfast food matches your personality",
+        "basis": "your morning habits",
+        "questionCount": 5,
+        "tone": "playful",
+        "layout": "hero-grid",
+        "theme": "foodie"
+      },
+      "questionArtwork": {
+        "url": "/art/featured/breakfast-morning-questions.webp",
+        "columns": 5,
+        "rows": 6,
+        "width": 1920,
+        "height": 2304,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "resultArtwork": {
+        "url": "/art/featured/breakfast-morning-results.webp",
+        "columns": 2,
+        "rows": 2,
+        "width": 640,
+        "height": 640,
+        "model": "featured-stock-v1",
+        "generatedAt": "2026-12-25T00:00:00.000Z",
+        "packed": true
+      },
+      "backgroundIndex": 25,
+      "style": {
+        "palette": {
+          "background": "#feeade",
+          "foreground": "#512502",
+          "accent": "#b79e11",
+          "dark": false
+        },
+        "typeface": "retro",
+        "decorations": 4
+      }
+    }
+  }
+]

@@ -82,6 +82,7 @@ export async function renderShareCard(
   quiz: Quiz,
   resultId?: string,
   read?: (id: string) => Promise<Buffer | null>,
+  options?: { download?: boolean },
 ) {
   const colours = quizColours(quiz);
   const resultIndex = quiz.results.findIndex((item) => item.id === resultId);
@@ -124,6 +125,9 @@ export async function renderShareCard(
         )
       : null);
   const headline = quizCopy(result ? result.title : quiz.title);
+  const punchline = result?.profile?.headline
+    ? quizCopy(result.profile.headline)
+    : "";
   const muted = `${colours.foreground}b3`;
   const stickerSpots = [
     { right: 40, top: 34, size: 96, rotate: 12 },
@@ -214,12 +218,25 @@ export async function renderShareCard(
         >
           {headline}
         </div>
+        {punchline && (
+          <div
+            style={{
+              fontSize: 30,
+              lineHeight: 1.3,
+              marginTop: 18,
+              color: colours.foreground,
+              maxWidth: 520,
+            }}
+          >
+            {punchline}
+          </div>
+        )}
         {result && (
           <div
             style={{
-              fontSize: 27,
+              fontSize: 23,
               lineHeight: 1.35,
-              marginTop: 26,
+              marginTop: punchline ? 18 : 26,
               color: muted,
               maxWidth: 520,
             }}
@@ -231,7 +248,7 @@ export async function renderShareCard(
           style={{
             display: "flex",
             alignItems: "center",
-            marginTop: 40,
+            marginTop: punchline ? 30 : 40,
             fontSize: 28,
             fontFamily: "Heading",
           }}
@@ -293,6 +310,12 @@ export async function renderShareCard(
       ],
       headers: {
         "Cache-Control": "public, max-age=86400, s-maxage=604800",
+        ...(options?.download
+          ? {
+              "Content-Disposition":
+                'attachment; filename="buzzquiz-result.png"',
+            }
+          : {}),
       },
     },
   );

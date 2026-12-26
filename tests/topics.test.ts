@@ -67,7 +67,7 @@ function setup(vectors: Record<string, number[]>) {
 }
 
 test("free-form phrases still match the keys of older category quizzes", () => {
-  assert.equal(DEFAULT_QUIZ_SETTINGS.basis, "your snack choices");
+  assert.equal(DEFAULT_QUIZ_SETTINGS.basis, "how you tackle a problem");
   // "Find out which Disney princess you are" reads like the old sentence.
   assert.equal(
     canonicalSubject("which Disney princess you are"),
